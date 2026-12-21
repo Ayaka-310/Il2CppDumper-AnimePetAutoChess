@@ -4,9 +4,6 @@
 - `Managed/Metadata/global-metadata.dat` 24,877,784 字节，开头 `4D 48 59 01` = `MHY\x01`
 - `arm64-v8a/libil2cpp.so`，仅导出 `il2cpp_get_api_table`
 
-参考了看雪文章、7.3 国服 PPTX 和 `genshin-android-7.3-cn` 解析器。**本作与 7.2/7.3 原神不同**：libil2cpp.so 中
-没有 `MHY` 魔数内嵌 header，各 metadata 表的偏移/步长/字段解码常量直接编译进了访问函数（立即数）。
-
 ## 1. 加载与字符串解码
 
 - 字符串路径引用 `global-metadata.dat`：代码 `0x3a8c2d4`；加载函数 `0x3aeec7c`（mmap 原文件，不做解密）。
