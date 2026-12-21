@@ -126,7 +126,7 @@ namespace Il2CppDumper
         private const int FieldDefaultBase = 0x914644, FieldDefaultCount = 0x5035, FieldDefaultStride = 12;
         private const int FieldDefaultDataBase = 0x15de4e0;
         private const int ParamDefaultBase = 0xa9dae8, ParamDefaultCount = 0x1b7a, ParamDefaultStride = 12;
-        private const ulong MethodPointerTableVa = 0xbcae720UL;
+        private const ulong MethodPointerTableVa = 0xbf39bd8UL;
         private const ulong TypeHandleTableVa = 0xbe59ae0UL;
 
         private readonly byte[] md;
@@ -523,14 +523,9 @@ namespace Il2CppDumper
                     }
                     uint genericContainer = unchecked(U32(off) + 0xec3099b9u);
                     m.GenericContainer = genericContainer == 0xffffffffu ? -1 : (int)genericContainer;
-                    int ptrIdx = U16(MethodPointerIndexBase + idx * 2);
-                    if (ptrIdx != 0xffff)
-                    {
-                        ulong va = ReadPointer(MethodPointerTableVa + (ulong)ptrIdx * 8UL);
-                        if (va >= 0x3a48200UL && va < 0xba15f04UL) m.Rva = va;
-                    }
-                    if ((m.Flags & 0x400) != 0 || genericContainer != 0xffffffffu || t.GenericContainer != -1)
-                        m.Rva = 0x3a93598UL;
+                    ulong methodVa = ReadPointer(MethodPointerTableVa + (ulong)idx * 8UL);
+                    if (methodVa >= 0x3a48200UL && methodVa < 0xba15f04UL)
+                        m.Rva = methodVa;
                     Methods[idx] = m;
                 }
             }

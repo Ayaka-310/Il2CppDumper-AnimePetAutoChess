@@ -9,6 +9,7 @@
 - 输出 `script.json`、`il2cpp.h`、`stringliteral.json`（`NexusAuxDumper.cs`）
 - 解析：类型、字段、方法、参数、属性、事件、接口、泛型参数/容器/约束、字段偏移、字段/参数默认值、方法 RVA、自定义特性（含复杂参数）
 - 修正：byref 后缀、基础类型别名、泛型参数名、枚举常量、参数 `ref/out/in`
+- 方法 RVA 使用真实 methodPointers 表（libil2cpp + 0xBF39BD8，按全局方法 index 索引）；泛型/抽象方法没有实际方法指针时输出 `-1`。
 
 ## 构建
 
