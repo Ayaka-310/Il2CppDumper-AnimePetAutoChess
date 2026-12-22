@@ -35,6 +35,5 @@ dotnet Il2CppDumper/bin/Release/net8.0/Il2CppDumper.dll <libil2cpp.so> <global-m
 - 泛型约束已解析到 owner 级别；复杂特性的复杂参数（枚举/数组/typeof 等）已支持。
 - `stringliteral.json` 与 `ScriptString` / `ScriptMetadata` 目前为空，因为字符串字面量表和 metadata usage 表尚未定位。
 - dummy DLL 生成暂未接入 Nexus 路径。
-- 格式笔记见 [docs/FORMAT.md](docs/FORMAT.md)。
 
 本项目保留上游 `LICENSE` 与原始 README；上游版权归原作者所有。
